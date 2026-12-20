@@ -54,3 +54,9 @@ Dive into Pandora's crystal-clear waters and meet peaceful pods of colossal **Tu
 ---
 
 *🌿✨ May Eywa guide your journey across the floating islands! ✨🌿*
+
+---
+
+## ⚠️ Disclaimer
+* **Unofficial Fan Creation:** *Eywa's Reach* is an independent, non-commercial fan-made Minecraft mod inspired by the world of *Avatar*. It is **not** affiliated with, endorsed by, sponsored by, or officially connected to James Cameron, Lightstorm Entertainment, 20th Century Studios, The Walt Disney Company, Mojang Studios, or Microsoft. All trademarks and copyrights belong to their respective owners.
+* **World Backups:** Always back up your existing Minecraft worlds before installing or updating mods.
