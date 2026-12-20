@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "eywas-reach:block/spirit_leaves_magenta"
+  }
+}

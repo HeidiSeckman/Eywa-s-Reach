@@ -1,0 +1,11 @@
+{
+  "type": "eywas-reach:pandora",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "eywas-reach:pandora_islands",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "eywas-reach:bioluminescent_valley"
+    }
+  }
+}

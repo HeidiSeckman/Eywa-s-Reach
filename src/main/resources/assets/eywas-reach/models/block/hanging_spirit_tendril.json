@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "eywas-reach:block/hanging_spirit_tendril"
+  }
+}
