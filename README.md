@@ -1,9 +1,56 @@
-# Eywa&#39;s Reach
+# 🌌✨ EYWA'S REACH ✨🌌
 
-## Setup
+**Step through the sacred portal into a glowing bioluminescent realm of floating sky islands, towering Spirit Trees, soaring neon Ikrans, gentle giant Tulkun whales, and full Na'vi Avatar transformation!**
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+---
 
-## License
+## 🧬 Become One of the People (Na'vi Avatar System)
+Every player who enters the world transforms into a **Na'vi Avatar** with custom 3D model features and vibrant bioluminescent details:
+* 🎨 **3 Distinct Striped Tribe Variants:** Automatically transforms players into **Teal & Dark Teal**, **Blue & Dark Blue**, or **Grey & Red** striped Avatars (or cycle anytime with `/navicolor`).
+* 👁️ **Authentic Facial & Body Details:** Features glowing golden-amber eyes, cat-like nose, bioluminescent cyan cheek and forehead dots, swept-back pointed Na'vi ears, and a long, animated swaying tail with a dark tufted tip.
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+---
+
+## 🌀 Explore the Pandora Dimension
+Leave the Overworld behind by stepping through a custom **Birch & Spirit Leaf Pandora Portal** (or using `/eywasreach`) into a lush twilight world suspended in the sky:
+* 🌳 **Eywa's Mother Tree:** Discover the glowing heart of the realm—a colossal, sacred **Mother Tree** draped in **Hanging Spirit Tendrils**, **Mother Tree Bark**, and **Glowing Root Wood**.
+* 🏝️ **Bioluminescent Floating Islands & Rope Bridges:** Explore floating landmasses carpeted in luminous **Pandora Moss**, cascading waterfalls, **Bioluminescent Mushrooms**, and **Cyan & Magenta Spirit Trees** linked by wooden rope bridges.
+* 🌠 **Custom Cosmic Nebula Sky:** Gaze up at an enchanted starry twilight sky bathed in deep indigo, violet, and glowing cyan light.
+
+---
+
+## 🐉 Bond & Soar with Giant Neon Ikrans
+Take to the skies on massive, radiant **Ikrans** (Banshees) that bring the floating canyons to life!
+* 🌈 **6 Vibrant Color Variants:** Encounter wild flocks soaring high around the floating islands alongside **3 tamed flyers** waiting at the portal across **Hot Pink**, **Electric Cyan**, **Biolume Violet**, **Solar Gold**, **Emerald**, and **Sunset Coral** variants.
+* 🪽 **Full 3D Flight Controls:** Right-click any tamed Ikran to mount up and soar freely around Eywa's Mother Tree and through the floating islands using smooth directional flight controls.
+
+---
+
+## 🐋 Swim Alongside Gentle Giant Tulkun Pods
+Dive into Pandora's crystal-clear waters and meet peaceful pods of colossal **Tulkun** whales and their calves!
+* 💎 **Crystal-Clear Underwater Vision:** Automatic clear-water visibility removes thick underwater fog while swimming so you can admire deep glowing reefs and pods from afar.
+* 💙 **20-Whale Pods & Baby Tulkun Calves:** Swim with 20 massive whales and playful **Baby Tulkun Calves** across **Biolume Cyan**, **Spirit Magenta**, **Deep Amethyst**, **Emerald Reef**, **Solar Amber**, and **Pearl Spirit** variants.
+* 🎶 **Spirit Bonding & 3D Riding:** **Shift + Right-Click** to greet any Tulkun or baby calf with hearts and deep whale songs, or **Right-Click** an adult Tulkun to ride on its broad back and steer in 3D through the water!
+
+---
+
+## 🎮 Quick Commands & Controls
+
+| Action / Command | What It Does |
+| :--- | :--- |
+| **Walk into Birch Portal** or `/eywasreach` | Travel between the Overworld and the **Pandora Dimension** |
+| **Right-Click Tamed Ikran** | Mount your giant flyer and soar through the skies |
+| **Right-Click Adult Tulkun** | Mount and steer a giant whale through the water (look up/down + `W`) |
+| **Shift + Right-Click Tulkun** | Bond with adult or baby Tulkun whales (hearts & whale song) |
+| `/navicolor` | Cycle between **Teal**, **Blue**, and **Grey & Red** striped Avatar styles |
+
+---
+
+## 🛠️ Installation & Requirements
+1. 📦 Install **Minecraft 1.21.1** with **Fabric Loader**.
+2. 🧩 Place **Fabric API (1.21.1)** into your `mods` folder.
+3. 🚀 Drop **`eywas-reach-1.0.0.jar`** into your `mods` folder and launch the game!
+
+---
+
+*🌿✨ May Eywa guide your journey across the floating islands! ✨🌿*
