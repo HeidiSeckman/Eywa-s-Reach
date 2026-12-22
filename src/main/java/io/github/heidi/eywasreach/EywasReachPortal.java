@@ -15,14 +15,14 @@ import java.util.*;
 
 public class EywasReachPortal {
     private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
+    private static boolean WORLD_BUILT = false;
 
     public static void init() {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             ServerPlayerEntity p = handler.getPlayer();
             ServerWorld w = p.getServerWorld();
             if (w.getRegistryKey() != EywasReachDimension.PANDORA_KEY) {
-                BlockPos ground = w.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, p.getBlockPos().add(7, 0, 0));
-                buildEywaBirchPortal(w, ground);
+                teleportToPandora(server, p);
             }
         });
 
@@ -35,9 +35,32 @@ public class EywasReachPortal {
                 if (!touchingPortal(w, p)) continue;
                 COOLDOWN.put(p.getUuid(), tick);
                 w.playSound(null, p.getBlockPos(), SoundEvents.BLOCK_PORTAL_TRAVEL, SoundCategory.PLAYERS, 0.8f, 1.3f);
-                teleportPlayer(server, p, w);
+                if (w.getRegistryKey() != EywasReachDimension.PANDORA_KEY) {
+                    teleportToPandora(server, p);
+                } else {
+                    ServerWorld overworld = server.getOverworld();
+                    BlockPos sp = overworld.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, overworld.getSpawnPos());
+                    clearOpenArrival(overworld, sp);
+                    p.teleport(overworld, sp.getX() + 0.5, sp.getY() + 0.5, sp.getZ() + 0.5, Set.of(), p.getYaw(), p.getPitch());
+                }
             }
         });
+    }
+
+    private static void teleportToPandora(MinecraftServer server, ServerPlayerEntity p) {
+        ServerWorld pandora = server.getWorld(EywasReachDimension.PANDORA_KEY);
+        if (pandora == null) return;
+        int sy = 63;
+        if (!WORLD_BUILT) {
+            WORLD_BUILT = true;
+            MotherTreeBuilder.buildMotherTree(pandora);
+            PandoraWorldPopulator.populateValleyAndSky(pandora);
+            clearOpenArrival(pandora, new BlockPos(0, sy, 56));
+            IkranMountManager.spawnIkranFlock(pandora, new BlockPos(0, sy, 56));
+            buildEywaBirchPortal(pandora, new BlockPos(11, sy, 56));
+        }
+        p.teleport(pandora, 0.5, sy + 0.5, 56.5, Set.of(), 180.0f, -20.0f);
+        p.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, 60, 0, false, false));
     }
 
     private static boolean touchingPortal(ServerWorld w, ServerPlayerEntity p) {
@@ -46,27 +69,6 @@ public class EywasReachPortal {
             if (w.getBlockState(pos).isOf(EywasReachBlocks.PANDORA_PORTAL_BLOCK)) return true;
         }
         return false;
-    }
-
-    private static void teleportPlayer(MinecraftServer server, ServerPlayerEntity p, ServerWorld w) {
-        if (w.getRegistryKey() != EywasReachDimension.PANDORA_KEY) {
-            ServerWorld pandora = server.getWorld(EywasReachDimension.PANDORA_KEY);
-            if (pandora != null) {
-                MotherTreeBuilder.buildMotherTree(pandora);
-                PandoraWorldPopulator.populateValleyAndSky(pandora);
-                int sy = 63;
-                clearOpenArrival(pandora, new BlockPos(0, sy, 56));
-                IkranMountManager.spawnIkranFlock(pandora, new BlockPos(0, sy, 56));
-                buildEywaBirchPortal(pandora, new BlockPos(11, sy, 56));
-                p.teleport(pandora, 0.5, sy + 0.5, 56.5, Set.of(), 180.0f, -20.0f);
-                p.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOW_FALLING, 60, 0, false, false));
-            }
-        } else {
-            ServerWorld overworld = server.getOverworld();
-            BlockPos sp = overworld.getTopPosition(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, overworld.getSpawnPos());
-            clearOpenArrival(overworld, sp);
-            p.teleport(overworld, sp.getX() + 0.5, sp.getY() + 0.5, sp.getZ() + 0.5, Set.of(), p.getYaw(), p.getPitch());
-        }
     }
 
     private static void clearOpenArrival(ServerWorld w, BlockPos c) {
